@@ -1,0 +1,99 @@
+name: Release CLI
+
+# Fork CI for Julie CLI: one workflow builds the Bun-compiled TypeScript CLI for all 12
+# targets, packs julie-<os>-<arch> archives with SHA256SUMS, and checks pull requests.
+# Upstream's desktop, Rust client and npm publish jobs are intentionally not carried here.
+on:
+  push:
+    tags:
+      - "cli-v*"
+    branches: [julie/main]
+  pull_request:
+    branches: [julie/main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to stamp into the binaries (e.g. 0.0.1). Empty derives it from the tag, or uses a preview version"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Typecheck and tests
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/julie/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Set up Bun 1.4.4
+        uses: ./.github/actions/setup-bun
+        with:
+          bun-version: 1.4.4
+          cache: "false"
+      - name: Typecheck core, cli, schema
+        run: bun turbo typecheck:tsc --filter=@opencode/core --filter=@opencode/cli --filter=@opencode/schema --concurrency=3
+      - name: Test core
+        run: bun run --cwd packages/core test
+      - name: Test cli
+        run: bun run --cwd packages/cli test
+      - name: Test schema
+        run: bun run --cwd packages/schema test
+
+  build:
+    name: Build CLI archives
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/cli-v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Set up Bun 1.4.4
+        uses: ./.github/actions/setup-bun
+        with:
+          bun-version: 1.4.4
+          cache: "false"
+      - name: Resolve version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/cli-v* ]]; then
+            echo "OPENCODE_VERSION=${GITHUB_REF_NAME#cli-v}" >> "$GITHUB_ENV"
+            echo "OPENCODE_CHANNEL=latest" >> "$GITHUB_ENV"
+          elif [ -n "$INPUT_VERSION" ]; then
+            echo "OPENCODE_VERSION=$INPUT_VERSION" >> "$GITHUB_ENV"
+          fi
+      - name: Build CLI for all 12 targets
+        working-directory: packages/cli
+        run: bun run build && rm -rf dist/.bun
+        env:
+          BUN_COMPILE_RELEASE: bun-v1.4.4
+          GH_TOKEN: ${{ github.token }} # read-only; raises the GitHub API rate limit for Bun runtime downloads
+      - name: Archive binaries and SHA256SUMS
+        run: bun run packages/cli/script/archive.ts
+      - name: Verify archives
+        run: |
+          ./packages/cli/dist/cli-linux-x64/bin/julie --version
+          file packages/cli/dist/cli-linux-x64/bin/julie
+          tar tzf dist/archives/julie-linux-x64.tar.gz
+          (cd dist/archives && sha256sum -c SHA256SUMS)
+      - name: Upload archives and SHA256SUMS
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: julie-cli-archives
+          path: |
+            dist/archives/julie-*.tar.gz
+            dist/archives/julie-*.zip
+            dist/archives/SHA256SUMS
+          if-no-files-found: error
