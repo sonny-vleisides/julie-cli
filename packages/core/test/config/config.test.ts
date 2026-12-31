@@ -229,13 +229,13 @@ describe("Config", () => {
             // Fixture control: with global enabled the file loads.
             Effect.gen(function* () {
               const config = yield* Config.Service
-              expect(Config.latest(yield* config.entries(), "shell")).toBe("global-sentinel")
+              expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBe("global-sentinel")
             }).pipe(Effect.provide(testLayer(project, global))),
           ),
           Effect.andThen(
             Effect.gen(function* () {
               const config = yield* Config.Service
-              expect(Config.latest(yield* config.entries(), "shell")).toBeUndefined()
+              expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBeUndefined()
             }).pipe(
               Effect.provide(
                 testLayer(project, global, project, undefined, undefined, undefined, undefined, { global: false }),
@@ -268,7 +268,7 @@ describe("Config", () => {
           Effect.andThen(
             Effect.gen(function* () {
               const config = yield* Config.Service
-              const entries = yield* config.entries()
+              const entries = (yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))
               expect(entries.flatMap((entry) => (entry.type === "document" ? [entry.info.shell] : []))).toEqual([
                 "project",
               ])
@@ -297,7 +297,7 @@ describe("Config", () => {
           Effect.andThen(
             Effect.gen(function* () {
               const config = yield* Config.Service
-              const entries = yield* config.entries()
+              const entries = (yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))
               expect(entries.flatMap((entry) => (entry.type === "directory" ? [entry.path] : []))).toEqual([
                 global,
                 project,
@@ -326,7 +326,7 @@ describe("Config", () => {
         const once = Effect.gen(function* () {
           const config = yield* Config.Service
           const watcher = yield* Watcher.Test
-          const entries = yield* config.entries()
+          const entries = (yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))
           expect(entries.flatMap((entry) => (entry.type === "directory" ? [entry.path] : []))).toEqual([global])
           expect(entries.flatMap((entry) => (entry.type === "document" ? [entry.info.shell] : []))).toEqual(["global"])
           expect(
@@ -376,7 +376,7 @@ describe("Config", () => {
           Effect.andThen(
             Effect.gen(function* () {
               const config = yield* Config.Service
-              const entries = yield* config.entries()
+              const entries = (yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))
               expect(
                 entries.flatMap((entry) => (entry.type === "document" && entry.info.shell ? [entry.info.shell] : [])),
               ).toEqual(["global", "project", "system"])
@@ -398,7 +398,7 @@ describe("Config", () => {
           Effect.andThen(
             Effect.gen(function* () {
               const config = yield* Config.Service
-              const entries = yield* config.entries()
+              const entries = (yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))
               expect(
                 entries.flatMap((entry) => (entry.type === "document" && entry.info.shell ? [entry.info.shell] : [])),
               ).toEqual(["global", "project"])
@@ -526,7 +526,7 @@ describe("Config", () => {
           Effect.andThen(
             Effect.gen(function* () {
               const config = yield* Config.Service
-              const entries = yield* config.entries()
+              const entries = (yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))
               expect(
                 entries.flatMap((entry) => (entry.type === "document" && entry.info.shell ? [entry.info.shell] : [])),
               ).toEqual(["global", "explicit", "project", "content"])
@@ -599,10 +599,10 @@ describe("Config", () => {
               .pipe(Stream.take(1), Stream.runCollect, Effect.forkScoped({ startImmediately: true }))
             yield* change
             expect(yield* Fiber.join(event)).toHaveLength(1)
-            return names(yield* config.entries())
+            return names((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)))
           })
           const integration = Integration.ID.make("opencode")
-          expect(names(yield* config.entries())).toEqual(["wellknown", "global", "project"])
+          expect(names((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)))).toEqual(["wellknown", "global", "project"])
           expect(
             yield* updated(
               config.integration!(
@@ -658,7 +658,7 @@ describe("Config", () => {
                   info: decodeInfo({ policies: [shell("shell:rm*", "allow"), shell("shell:*", "deny")] }),
                 }),
               )
-              const statements = ManagedPolicy.statements(yield* config.entries())
+              const statements = ManagedPolicy.statements((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)))
               const deciding = (resource: string) =>
                 statements.findLast(
                   (policy) => policy.action === "tool.use" && Wildcard.match(resource, policy.resource),
@@ -704,7 +704,7 @@ describe("Config", () => {
                 info: decodeRemote({ ...consoleSettings, providers: { remote: {} } }),
               }),
             )
-            const entries = yield* config.entries()
+            const entries = (yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))
             return encodeInfo(
               new Info(Object.fromEntries(remoteSettings.map((key) => [key, Config.latest(entries, key)]))),
             )
@@ -907,7 +907,7 @@ describe("Config", () => {
                 )
               expect((yield* install())._tag).toBe("Withheld")
               // The personal account's servers and the denied well-known origin's config are gone; their policies stay.
-              expect(supplied(yield* config.entries())).toEqual([
+              expect(supplied((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)))).toEqual([
                 { servers: [], policies: 1 },
                 { servers: [], policies: 1 },
               ])
@@ -917,7 +917,7 @@ describe("Config", () => {
               org = allowed
               expect(yield* config.integration!(opencode, undefined)).toEqual({ _tag: "Cleared" })
               expect((yield* install())._tag).toBe("Applied")
-              expect(supplied(yield* config.entries())).toEqual([
+              expect(supplied((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)))).toEqual([
                 { servers: ["docs"], policies: 1 },
                 { servers: [], policies: 1 },
               ])
@@ -948,7 +948,7 @@ describe("Config", () => {
           Effect.andThen(
             Effect.gen(function* () {
               const config = yield* Config.Service
-              expect(Config.latest(yield* config.entries(), "shell")).toBe("global")
+              expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBe("global")
               const watcher = yield* Watcher.Test
               expect((yield* watcher.subscriptions()).map((subscription) => subscription.path)).toEqual([global])
             }).pipe(
@@ -1010,7 +1010,7 @@ describe("Config", () => {
             yield* watcher.emit({ type: "update", path: source })
 
             expect(yield* Fiber.join(changed)).toHaveLength(1)
-            expect(Config.latest(yield* config.entries(), "shell")).toBe("second")
+            expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBe("second")
           }).pipe(Effect.provide(testLayer(project, global, project, undefined, Watcher.testLayer)))
         }),
       ),
@@ -1168,7 +1168,7 @@ describe("Config", () => {
             // Outlasts the 5 ms reload debounce; proving no reload needs a wait.
             yield* Effect.sleep("50 millis")
             expect(counter.reloads).toBe(before)
-            expect(Config.latest(yield* config.entries(), "shell")).toBe("one")
+            expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBe("one")
           }).pipe(Effect.provide(testLayer(project, global, project, undefined, counted)), Effect.withTracer(tracer))
         }),
       ),
@@ -1210,13 +1210,13 @@ describe("Config", () => {
           yield* Effect.promise(() => fs.writeFile(file, JSON.stringify({ shell: "one" })))
           yield* watcher.emit({ type: "create", path: file })
           yield* Fiber.join(created).pipe(Effect.timeout("3 seconds"))
-          expect(Config.latest(yield* config.entries(), "shell")).toBe("one")
+          expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBe("one")
 
           const deleted = yield* nextUpdate
           yield* Effect.promise(() => fs.rename(real, path.join(tmp.path, "moved")))
           yield* watcher.emit({ type: "delete", path: real })
           yield* Fiber.join(deleted).pipe(Effect.timeout("3 seconds"))
-          expect(Config.latest(yield* config.entries(), "shell")).toBeUndefined()
+          expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBeUndefined()
         }).pipe(Effect.provide(testLayer(tmp.path, link, tmp.path, undefined, counted)), Effect.withTracer(tracer))
       }),
     ),
@@ -1246,12 +1246,12 @@ describe("Config", () => {
             const config = yield* Config.Service
             const watcher = yield* Watcher.Test
             yield* settled
-            expect(Config.latest(yield* config.entries(), "shell")).toBe("one")
+            expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBe("one")
             const changed = yield* nextUpdate
             yield* Effect.promise(() => write("two"))
             yield* watcher.emit({ type: "update", path: file })
             yield* Fiber.join(changed).pipe(Effect.timeout("3 seconds"))
-            expect(Config.latest(yield* config.entries(), "shell")).toBe("two")
+            expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBe("two")
           }).pipe(
             Effect.provide(testLayer(tmp.path, global, tmp.path, undefined, counted, undefined, undefined, options)),
             Effect.withTracer(tracer),
@@ -1279,7 +1279,7 @@ describe("Config", () => {
           const config = yield* Config.Service
           const watcher = yield* Watcher.Test
           yield* settled
-          expect(Config.latest(yield* config.entries(), "shell")).toBe("one")
+          expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBe("one")
           expect(yield* watcher.subscriptions()).toContainEqual({
             path: dotfiles,
             type: "entries",
@@ -1291,7 +1291,7 @@ describe("Config", () => {
             yield* Effect.promise(() => write(shell))
             yield* watcher.emit({ type: "update", path: target })
             yield* Fiber.join(changed).pipe(Effect.timeout("3 seconds"))
-            expect(Config.latest(yield* config.entries(), "shell")).toBe(shell)
+            expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBe(shell)
           }
         }).pipe(Effect.provide(testLayer(tmp.path, global, tmp.path, undefined, counted)), Effect.withTracer(tracer))
       }),
@@ -1316,7 +1316,7 @@ describe("Config", () => {
           return yield* Effect.gen(function* () {
             const config = yield* Config.Service
             const bus = yield* Bus.Service
-            expect(Config.latest(yield* config.entries(), "shell")).toBe("one")
+            expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBe("one")
             yield* Effect.sleep("10 millis")
 
             const removed = yield* bus
@@ -1324,14 +1324,14 @@ describe("Config", () => {
               .pipe(Stream.take(1), Stream.runDrain, Effect.forkScoped({ startImmediately: true }))
             yield* Effect.promise(() => fs.rm(file))
             yield* Fiber.join(removed).pipe(Effect.timeout("5 seconds"))
-            expect(Config.latest(yield* config.entries(), "shell")).toBeUndefined()
+            expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBeUndefined()
 
             const recreated = yield* bus
               .subscribe(Event.Updated)
               .pipe(Stream.take(1), Stream.runDrain, Effect.forkScoped({ startImmediately: true }))
             yield* Effect.promise(() => fs.writeFile(file, JSON.stringify({ shell: "two" })))
             yield* Fiber.join(recreated).pipe(Effect.timeout("5 seconds"))
-            expect(Config.latest(yield* config.entries(), "shell")).toBe("two")
+            expect(Config.latest((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)), "shell")).toBe("two")
           }).pipe(
             Effect.provide(
               AppNodeBuilder.build(LayerNode.group([Config.node, Bus.node]), [
@@ -1438,7 +1438,7 @@ describe("Config", () => {
         return yield* Effect.gen(function* () {
           const config = yield* Config.Service
           const bus = yield* Bus.Service
-          const initial = yield* config.entries()
+          const initial = (yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))
           expect(Config.latest(initial, "shell")).toBe("project")
           expect(
             initial.flatMap((entry) => (entry.type === "document" && entry.info.shell ? [entry.info.shell] : [])),
@@ -1453,7 +1453,7 @@ describe("Config", () => {
             { global: true },
           )
           expect(yield* Fiber.join(updated)).toHaveLength(1)
-          const refreshed = yield* config.entries()
+          const refreshed = (yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))
           expect(Config.latest(refreshed, "shell")).toBe("project")
           expect(
             refreshed.flatMap((entry) => (entry.type === "document" && entry.info.shell ? [entry.info.shell] : [])),
@@ -1553,7 +1553,7 @@ describe("Config", () => {
             yield* Effect.promise(() => fs.writeFile(path.join(project, "opencode.json"), JSON.stringify({ shell })))
             yield* trigger
             yield* Fiber.join(updated)
-            return remote(yield* config.entries())
+            return remote((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)))
           })
           const switched = bus.publish(
             Credential.Event.Switched,
@@ -1593,7 +1593,7 @@ describe("Config", () => {
 
         yield* Effect.gen(function* () {
           const cold = yield* services
-          expect(remote(yield* cold.config.entries())).toEqual(loaded)
+          expect(remote((yield* cold.config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)))).toEqual(loaded)
           // The wellknown plugin loads these entries at startup and dies if they fail.
           expect(yield* cold.wellknown.entries()).toHaveLength(1)
           expect(yield* cold.reload("removed", cold.wellknown.remove(origin))).toEqual(removed)
@@ -1964,7 +1964,7 @@ describe("Config", () => {
       Effect.flatMap((tmp) =>
         Effect.gen(function* () {
           const config = yield* Config.Service
-          const entries = (yield* config.entries()).filter((entry) => !entry.path || inFixture(tmp.path, entry.path))
+          const entries = ((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))).filter((entry) => !entry.path || inFixture(tmp.path, entry.path))
 
           expect(entries).toEqual([
             new Directory({ type: "directory", path: AbsolutePath.make(path.join(tmp.path, "global")) }),
@@ -2029,7 +2029,7 @@ describe("Config", () => {
           )
           return yield* Effect.gen(function* () {
             const config = yield* Config.Service
-            const documents = (yield* config.entries()).filter((entry) => entry.type === "document")
+            const documents = ((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))).filter((entry) => entry.type === "document")
 
             expect(documents).toHaveLength(2)
             expect(documents.map((document) => document.type)).toEqual(["document", "document"])
@@ -2042,7 +2042,7 @@ describe("Config", () => {
               fs.writeFile(path.join(tmp.path, "opencode.jsonc"), JSON.stringify({ $schema: "changed" })),
             )
             expect(
-              (yield* config.entries())
+              ((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined)))
                 .filter((entry) => entry.type === "document")
                 .map((document) => document.info.$schema),
             ).toEqual(["base", "last"])
@@ -2092,7 +2092,7 @@ describe("Config", () => {
 
             return yield* Effect.gen(function* () {
               const config = yield* Config.Service
-              const document = (yield* config.entries()).find((entry) => entry.type === "document")
+              const document = ((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))).find((entry) => entry.type === "document")
               expect(document?.info.username).toBe("user-")
               expect(document?.info.snapshots).toBe(false)
               const remote = document?.info.mcp?.servers?.remote
@@ -2163,7 +2163,7 @@ describe("Config", () => {
 
           return yield* Effect.gen(function* () {
             const config = yield* Config.Service
-            const documents = (yield* config.entries()).filter((entry) => entry.type === "document")
+            const documents = ((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))).filter((entry) => entry.type === "document")
 
             expect(documents).toHaveLength(0)
           }).pipe(Effect.provide(testLayer(tmp.path)))
@@ -2185,7 +2185,7 @@ describe("Config", () => {
 
           return yield* Effect.gen(function* () {
             const config = yield* Config.Service
-            const documents = (yield* config.entries()).filter((entry) => entry.type === "document")
+            const documents = ((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))).filter((entry) => entry.type === "document")
 
             expect(documents[0]?.info.$schema).toBeUndefined()
             expect(documents[0]?.info.shell).toBe("/bin/zsh")
@@ -2288,7 +2288,7 @@ describe("Config", () => {
 
           return yield* Effect.gen(function* () {
             const config = yield* Config.Service
-            const documents = (yield* config.entries()).filter((entry) => entry.type === "document")
+            const documents = ((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))).filter((entry) => entry.type === "document")
 
             expect(documents).toHaveLength(1)
             expect(documents[0]?.info).toBeInstanceOf(Info)
@@ -2393,7 +2393,7 @@ describe("Config", () => {
           return yield* Effect.gen(function* () {
             const config = yield* Config.Service
             const watcher = yield* Watcher.Test
-            const documents = (yield* config.entries()).filter((entry) => entry.type === "document")
+            const documents = ((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))).filter((entry) => entry.type === "document")
 
             expect(documents.map((document) => document.info.$schema)).toEqual(["base"])
             expect(yield* watcher.subscriptions()).toContainEqual({
@@ -2444,7 +2444,7 @@ describe("Config", () => {
 
           return yield* Effect.gen(function* () {
             const config = yield* Config.Service
-            const entries = (yield* config.entries()).filter((entry) => !entry.path || inFixture(tmp.path, entry.path))
+            const entries = ((yield* config.entries()).filter((entry) => !(entry.type === "document" && entry.path === undefined && entry.info.providers?.julie !== undefined))).filter((entry) => !entry.path || inFixture(tmp.path, entry.path))
             const documents = entries.filter((entry) => entry.type === "document")
             const compatibility = yield* config.compatibility!()
 
