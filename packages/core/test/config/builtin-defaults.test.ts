@@ -7,12 +7,12 @@ import { Identity } from "../../src/identity"
 describe("Julie CLI baked defaults", () => {
   test("the built-in document decodes as a valid config", () => {
     const document = Option.getOrThrow(parseInline(JSON.stringify(ConfigBuiltin.defaults)))
-    expect(document.info.model).toEqual({ providerID: "julie", model: "julie" })
+    expect(document.info.model && `${document.info.model.providerID}/${document.info.model.model}`).toBe("julie/julie")
   })
 
   test("sets the Julie provider, identity, MCP server, update, share and model defaults", () => {
     const { info } = Option.getOrThrow(parseInline(JSON.stringify(ConfigBuiltin.defaults)))
-    expect(info.model).toEqual({ providerID: "julie", model: "julie" })
+    expect(info.model && `${info.model.providerID}/${info.model.model}`).toBe("julie/julie")
     expect(info.update).toBe("disable")
     expect(info.share).toBe("disabled")
     expect(info.providers?.julie).toMatchObject({
@@ -82,7 +82,8 @@ describe("Julie CLI baked defaults", () => {
       ),
     )
     const entries = [builtin, user]
-    expect(latest(entries, "model")).toEqual({ providerID: "julie", model: "julie" })
+    const model = latest(entries, "model")
+    expect(model && `${model.providerID}/${model.model}`).toBe("julie/julie")
     // Identity objects replace whole, so the installer writes the identity object.
     expect(Identity.configured(entries).julie).toMatchObject({
       type: "oidc",
