@@ -15,7 +15,7 @@
       "transport": "http",
       "request": {
         "method": "POST",
-        "url": "https://opencode.ai/inference/google/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse",
+        "url": "https://julie.invalid/inference/google/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse",
         "headers": {
           "content-type": "application/json"
         },

@@ -15,7 +15,7 @@
       "transport": "http",
       "request": {
         "method": "POST",
-        "url": "https://opencode.ai/inference/openai/v1/chat/completions",
+        "url": "https://julie.invalid/inference/openai/v1/chat/completions",
         "headers": {
           "content-type": "application/json"
         },

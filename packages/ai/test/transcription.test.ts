@@ -242,7 +242,7 @@ describe("Transcription", () => {
         ),
       )
 
-      expect(calls[0].url).toBe("https://opencode.ai/inference/openai/v1/audio/transcriptions")
+      expect(calls[0].url).toBe("https://julie.invalid/inference/openai/v1/audio/transcriptions")
       expect(yield* formFields(calls[0])).toMatchObject({
         model: ["jeff-asr"],
         response_format: ["verbose_json"],

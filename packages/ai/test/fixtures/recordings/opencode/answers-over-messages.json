@@ -15,7 +15,7 @@
       "transport": "http",
       "request": {
         "method": "POST",
-        "url": "https://opencode.ai/inference/anthropic/v1/messages",
+        "url": "https://julie.invalid/inference/anthropic/v1/messages",
         "headers": {
           "content-type": "application/json"
         },

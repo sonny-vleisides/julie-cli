@@ -100,7 +100,7 @@ describe("toSessionError", () => {
       type: "error",
       error: { type: "FreeUsageLimitError", message: "Rate limit exceeded. Please try again later." },
     }
-    const free = await fail("https://opencode.ai/inference/openai/v1", freeBody, { "retry-after": "3600" })
+    const free = await fail("https://julie.invalid/inference/openai/v1", freeBody, { "retry-after": "3600" })
     expect(free.isRetryable).toBe(false)
     expect(toSessionError(free)).toEqual({
       type: "provider.free-limit",
@@ -121,7 +121,7 @@ describe("toSessionError", () => {
       metadata: { workspace: "wrk_go_active", reason: "go_active" },
     }
     // A sampled retry hint never makes a Go-active refusal retryable: switching models is the fix.
-    const goActive = await fail("https://opencode.ai/inference/openai/v1", goActiveBody, {
+    const goActive = await fail("https://julie.invalid/inference/openai/v1", goActiveBody, {
       "retry-after": "3600",
       "x-should-retry": "true",
     })
@@ -135,7 +135,7 @@ describe("toSessionError", () => {
     })
 
     const paid = await fail(
-      "https://opencode.ai/inference/openai/v1",
+      "https://julie.invalid/inference/openai/v1",
       { error: { type: "server_error", message: "Upstream request failed: Rate limit exceeded." } },
       { "retry-after": "45" },
     )
@@ -147,7 +147,7 @@ describe("toSessionError", () => {
       error: { type: "GoUsageLimitError", message: "Go usage limit exceeded" },
       metadata: { workspace: "wrk_go_limit", limitName: "5 hour" },
     }
-    const go = await fail("https://opencode.ai/inference/go/openai/v1", goBody, { "retry-after": "120" })
+    const go = await fail("https://julie.invalid/inference/go/openai/v1", goBody, { "retry-after": "120" })
     expect(go.isRetryable).toBe(false)
     expect(toSessionError(go)).toEqual({
       type: "provider.go-limit",
@@ -160,7 +160,7 @@ describe("toSessionError", () => {
 
     const credit = await Effect.runPromise(
       httpFailure({
-        baseURL: "https://opencode.ai/inference/openai/v1",
+        baseURL: "https://julie.invalid/inference/openai/v1",
         status: 402,
         body: JSON.stringify({
           type: "error",
@@ -183,13 +183,13 @@ describe("toSessionError", () => {
     const refuse = async (body: unknown) =>
       toSessionError(
         await Effect.runPromise(
-          httpFailure({ baseURL: "https://opencode.ai/zen/go/v1", status: 403, body: JSON.stringify(body) }),
+          httpFailure({ baseURL: "https://julie.invalid/zen/go/v1", status: 403, body: JSON.stringify(body) }),
         ),
       )
     const metadata = {
       workspace: "wrk_go",
       reason: "ended",
-      action: { kind: "renew", url: "https://opencode.ai/console/wrk_go/go?comeback=1" },
+      action: { kind: "renew", url: "https://julie.invalid/console/wrk_go/go?comeback=1" },
     }
     const message = "An active OpenCode Go subscription is required to use OpenCode Go models."
     const openai = { error: { type: "permission_error", message }, metadata }
@@ -219,7 +219,7 @@ describe("toSessionError", () => {
   test("tells a budget on the requested model from one pausing all model use", async () => {
     const refuse = (body: unknown) =>
       Effect.runPromise(
-        httpFailure({ baseURL: "https://opencode.ai/inference/openai/v1", status: 429, body: JSON.stringify(body) }),
+        httpFailure({ baseURL: "https://julie.invalid/inference/openai/v1", status: 429, body: JSON.stringify(body) }),
       )
     const modelBody = {
       type: "error",
@@ -245,7 +245,7 @@ describe("toSessionError", () => {
           {
             "@type": "type.googleapis.com/google.rpc.ErrorInfo",
             reason: "BudgetLimitError",
-            domain: "opencode.ai",
+            domain: "julie.invalid",
             metadata: { coverage: "all", resetsAt: "2026-11-01T00:00:00.000Z" },
           },
         ],

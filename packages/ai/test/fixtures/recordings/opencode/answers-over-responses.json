@@ -15,7 +15,7 @@
       "transport": "http",
       "request": {
         "method": "POST",
-        "url": "https://opencode.ai/inference/openai/v1/responses",
+        "url": "https://julie.invalid/inference/openai/v1/responses",
         "headers": {
           "content-type": "application/json"
         },

@@ -351,7 +351,7 @@ const isOpencodeHost = (value: string | undefined) => {
   const url = new URL(value)
   if (url.protocol !== "https:") return false
   const host = url.hostname.toLowerCase()
-  return host === "opencode.ai" || host.endsWith(".opencode.ai")
+  return host === "julie.invalid" || host.endsWith(".julie.invalid")
 }
 
 const defaultEncoding = (

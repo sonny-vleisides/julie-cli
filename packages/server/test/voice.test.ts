@@ -180,7 +180,7 @@ const liveModelConfig = JSON.stringify({
           type: "realtime",
           family: "gpt-live",
           realtime: { protocol: "openai-live", transports: ["webrtc"] },
-          settings: { baseURL: "https://opencode.ai/inference/openai/v1" },
+          settings: { baseURL: "https://julie.invalid/inference/openai/v1" },
           capabilities: { tools: true, input: ["text", "audio"], output: ["text", "audio"] },
         },
       },

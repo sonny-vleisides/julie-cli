@@ -157,7 +157,7 @@ describe("OpencodePlugin", () => {
           type: "oauth",
           label: "OpenCode account",
           form: [
-            { key: "server", type: "string", format: "uri", hidden: true, default: "https://opencode.ai/console" },
+            { key: "server", type: "string", format: "uri", hidden: true, default: "https://julie.invalid/console" },
           ],
         },
         { type: "key", label: "API key (service account)" },
@@ -745,7 +745,7 @@ describe("OpencodePlugin", () => {
             for (const id of ["gpt-live-1", "gpt-live-1.1"])
               editor.models.update(Provider.ID.opencode, Model.ID.make(id), (model) => {
                 model.type = "realtime"
-                model.settings = { baseURL: "https://opencode.ai/inference/openai/v1" }
+                model.settings = { baseURL: "https://julie.invalid/inference/openai/v1" }
               })
           })
           yield* credentials.create({
@@ -1314,7 +1314,7 @@ describe("OpencodePlugin", () => {
       yield* addPlugin().pipe(Effect.provideService(HttpClient.HttpClient, http))
       yield* drain
 
-      expect(requests).toEqual(["https://opencode.ai/console/api/v2/config"])
+      expect(requests).toEqual(["https://julie.invalid/console/api/v2/config"])
     }),
   )
 
@@ -1809,8 +1809,8 @@ describe("OpencodePlugin", () => {
             new WebSearch.Response({ providerID: WebSearch.ID.make("opencode"), results: [] }),
           )
           expect(requests).toEqual([
-            "https://opencode.ai/console/api/v2/config",
-            "https://opencode.ai/console/api/websearch",
+            "https://julie.invalid/console/api/v2/config",
+            "https://julie.invalid/console/api/websearch",
           ])
         }),
       (server) => Effect.promise(() => server.stop(true)),
@@ -2489,7 +2489,7 @@ describe("OpencodePlugin", () => {
           fetch: (request: Request) =>
             new URL(request.url).pathname === "/api/v2/config"
               ? Response.json({
-                  $schema: "https://opencode.ai/config.json",
+                  $schema: "https://julie.invalid/config.json",
                   providers: { opencode: { name: "OpenCode", settings } },
                 })
               : new Response(null, { status: 404 }),
@@ -2515,8 +2515,8 @@ describe("OpencodePlugin", () => {
   it.effect("defaults to gzip when Console config targets an opencode.ai host", () =>
     Effect.gen(function* () {
       expect(
-        yield* resolveFromConsole("https://dev.opencode.ai", {
-          baseURL: "https://dev.opencode.ai/inference/openai/v1",
+        yield* resolveFromConsole("https://dev.julie.invalid", {
+          baseURL: "https://dev.julie.invalid/inference/openai/v1",
         }),
       ).toBe("gzip")
     }),
@@ -2525,8 +2525,8 @@ describe("OpencodePlugin", () => {
   it.effect("honors Console remote encoding kill switch", () =>
     Effect.gen(function* () {
       expect(
-        yield* resolveFromConsole("https://dev.opencode.ai", {
-          baseURL: "https://dev.opencode.ai/inference/openai/v1",
+        yield* resolveFromConsole("https://dev.julie.invalid", {
+          baseURL: "https://dev.julie.invalid/inference/openai/v1",
           encoding: "none",
         }),
       ).toBe("none")
@@ -2717,7 +2717,7 @@ describe("OpencodePlugin", () => {
 })
 
 describe("OpencodePlugin with a Console config", () => {
-  const $schema = "https://opencode.ai/config.json"
+  const $schema = "https://julie.invalid/config.json"
   const deny: ConfigPolicy.Info = { action: "tool.use", resource: "shell:*", effect: "deny" }
 
   it.effect("merges the Console response as config, with its policy named after the organization", () =>

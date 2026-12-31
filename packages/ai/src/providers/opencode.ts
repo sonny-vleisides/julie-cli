@@ -28,15 +28,15 @@ import { openAIDefaultOptions, type OpenAINativeOptionsInput } from "./openai-op
 
 const env = "OPENCODE_API_KEY"
 const anthropic = {
-  baseURL: "https://opencode.ai/inference/anthropic/v1",
+  baseURL: "https://julie.invalid/inference/anthropic/v1",
   auth: Provider.apiKey(env, { header: "x-api-key" }),
 }
 const google = {
-  baseURL: "https://opencode.ai/inference/google/v1beta",
+  baseURL: "https://julie.invalid/inference/google/v1beta",
   auth: Provider.apiKey(env, { header: "x-goog-api-key" }),
 }
-const xai = { baseURL: "https://opencode.ai/inference/xai/v1" }
-const openrouter = { baseURL: "https://opencode.ai/inference/openrouter/api/v1" }
+const xai = { baseURL: "https://julie.invalid/inference/xai/v1" }
+const openrouter = { baseURL: "https://julie.invalid/inference/openrouter/api/v1" }
 
 /**
  * OpenCode's pay-as-you-go API. Each format is served under its own path with the auth header and `native`
@@ -46,7 +46,7 @@ const openrouter = { baseURL: "https://opencode.ai/inference/openrouter/api/v1" 
 export const opencode = Provider.make({
   id: "opencode",
   name: "OpenCode",
-  baseURL: "https://opencode.ai/inference/openai/v1",
+  baseURL: "https://julie.invalid/inference/openai/v1",
   auth: Provider.apiKey(env),
   catalog,
   apis: {
@@ -70,15 +70,15 @@ export const opencode = Provider.make({
         openrouter,
       ),
       OpenAIImages.variant({ name: "minimax-openai-images" }).with({
-        baseURL: "https://opencode.ai/inference/minimax/v1",
+        baseURL: "https://julie.invalid/inference/minimax/v1",
       }),
     ],
     video: [
       GoogleInteractionsVideo.api.with(google),
       XAIVideo.api.with(xai),
-      MiniMaxVideo.api.with({ baseURL: "https://opencode.ai/inference/minimax" }),
-      SeedanceVideo.api.with({ baseURL: "https://opencode.ai/inference/byteplus/api/v3" }),
-      MetaVideo.api.with({ baseURL: "https://opencode.ai/inference/meta/v1" }),
+      MiniMaxVideo.api.with({ baseURL: "https://julie.invalid/inference/minimax" }),
+      SeedanceVideo.api.with({ baseURL: "https://julie.invalid/inference/byteplus/api/v3" }),
+      MetaVideo.api.with({ baseURL: "https://julie.invalid/inference/meta/v1" }),
       OpenRouterVideo.api.with(openrouter),
     ],
     transcription: OpenAITranscription.api,
@@ -89,7 +89,7 @@ export const opencode = Provider.make({
     decision: [
       // TypeSafe's image opt-in header; text-only requests are unchanged with it.
       SystemOne.api.with({
-        baseURL: "https://opencode.ai/inference/systemone/v1",
+        baseURL: "https://julie.invalid/inference/systemone/v1",
         headers: { "TypeSafe-Danger-Zone-Images": "true" },
       }),
       OpenAIDecisions.api.with<OpenAIDecisionOptions>({}),

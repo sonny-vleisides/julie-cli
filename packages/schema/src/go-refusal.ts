@@ -66,7 +66,7 @@ export function decode(body: string | undefined) {
 function consoleAction(action: Action | undefined) {
   const url = action && URL.parse(action.url)
   if (!url || url.protocol !== "https:" || url.username !== "" || url.password !== "") return undefined
-  return url.hostname === "opencode.ai" || url.hostname.endsWith(".opencode.ai")
+  return url.hostname === "julie.invalid" || url.hostname.endsWith(".julie.invalid")
     ? { ...action, url: url.href }
     : undefined
 }
@@ -83,6 +83,6 @@ export function planName(product: string | undefined) {
 /** The workspace's Go page in OpenCode Console, or Console's own Go page when the refusal names no workspace. */
 export function goPage(workspace: string | undefined) {
   return workspace
-    ? `https://opencode.ai/console/${encodeURIComponent(workspace)}/go`
-    : "https://opencode.ai/console/go"
+    ? `https://julie.invalid/console/${encodeURIComponent(workspace)}/go`
+    : "https://julie.invalid/console/go"
 }

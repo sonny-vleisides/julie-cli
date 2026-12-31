@@ -21,7 +21,7 @@ const dnsFailure = new AIError({
     transport: "http",
     operation: "request",
     code: "ENOTFOUND",
-    url: "https://opencode.ai/zen/v1/responses",
+    url: "https://julie.invalid/zen/v1/responses",
   }),
 })
 const refused = new AIError({
@@ -156,7 +156,7 @@ describe("toSessionError", () => {
   test("names the network when the provider's host can't be reached", () => {
     expect(toSessionError(dnsFailure)).toEqual({
       type: "provider.transport",
-      message: "Can't reach opencode.ai. Check the network connection. (getaddrinfo ENOTFOUND opencode.ai)",
+      message: "Can't reach julie.invalid. Check the network connection. (getaddrinfo ENOTFOUND opencode.ai)",
     })
     expect(toSessionError(refused)).toEqual({ type: "provider.transport", message: "Unable to connect" })
   })

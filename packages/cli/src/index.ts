@@ -37,6 +37,11 @@ delete process.env.OSC7577_TOKEN
 
 ensurePluginRuntime()
 
+// Julie CLI fork: no OpenCode Cloud free models and no self-update targets. Set before any layer reads them;
+// a user can still override either variable in the environment.
+process.env.OPENCODE_DISABLE_FREE_MODELS ??= "1"
+process.env.OPENCODE_DISABLE_AUTOUPDATE ??= "1"
+
 if (process.env.OPENCODE_SSH_ASKPASS_PORT) {
   const { askpass } = await import("./ssh-askpass")
   process.exit(await Effect.runPromise(askpass.pipe(Effect.provide(NodeServices.layer))))

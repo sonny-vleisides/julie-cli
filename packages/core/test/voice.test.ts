@@ -91,7 +91,7 @@ const onModels = [
   realtime("openai", "gpt-realtime-2.1", "GPT-Realtime-2.1"),
   realtime("xai", "grok-voice-3.0", "Grok Voice 3.0"),
   realtime("google", "gemini-3.8-live", "Gemini 3.8 Live"),
-  realtime("opencode", "gpt-live-1", "GPT-Live 1", "https://opencode.ai/inference/openai/v1"),
+  realtime("opencode", "gpt-live-1", "GPT-Live 1", "https://julie.invalid/inference/openai/v1"),
 ]
 
 const mockModels = (models: readonly Model.Info[] = onModels) =>
@@ -225,8 +225,8 @@ it.effect(
           req.headers["x-opencode-org-id"],
         ]),
       ).toEqual([
-        ["https://opencode.ai/inference/openai/v1/live/sessions", "Bearer console-access", "wrk_console"],
-        ["https://opencode.ai/inference/openai/v1/live/sessions", "Bearer opencode-env-key", undefined],
+        ["https://julie.invalid/inference/openai/v1/live/sessions", "Bearer console-access", "wrk_console"],
+        ["https://julie.invalid/inference/openai/v1/live/sessions", "Bearer opencode-env-key", undefined],
         ["https://api.openai.com/v1/live/sessions", "Bearer sk-active", undefined],
       ])
 
@@ -541,7 +541,7 @@ it.effect("offers and connects custom gateway and keyless local realtime models"
       type: "realtime",
       name: "GPT-Live 1",
       realtime: { protocol: "openai-live", transports: ["webrtc"], auth: "direct" },
-      settings: { baseURL: "https://opencode.ai/inference/openai/v1" },
+      settings: { baseURL: "https://julie.invalid/inference/openai/v1" },
     }
     const oauthDirectRejected = yield* start("gpt-live-1", { opencode: [credential("console", "oauth")] }, requests, [
       oauthDirectModel,
@@ -669,7 +669,7 @@ it.effect("does not let a local OpenAI key shadow OpenCode Console realtime mode
       ]),
     ).toEqual([
       ["https://live.console.example/v1/live/sessions", "Bearer console-access", "wrk_console"],
-      ["https://opencode.ai/inference/openai/v1/live/sessions", "Bearer console-access", "wrk_console"],
+      ["https://julie.invalid/inference/openai/v1/live/sessions", "Bearer console-access", "wrk_console"],
       ["https://api.openai.com/v1/live/sessions", "Bearer sk-active", undefined],
     ])
   }),

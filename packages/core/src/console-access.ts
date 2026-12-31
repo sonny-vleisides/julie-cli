@@ -4,7 +4,7 @@ import { Effect, Option, Schema } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse, type HttpMethod } from "effect/http"
 import type { Credential } from "./credential.js"
 
-export const defaultServer = "https://opencode.ai/console"
+export const defaultServer = "https://julie.invalid/console"
 
 /** Console's 401 when the session behind the access token was revoked or expired. */
 export const Unauthorized = Schema.Struct({ _tag: Schema.Literal("Unauthorized") })
@@ -21,7 +21,7 @@ export class SignedOutError extends Schema.TaggedError<SignedOutError>()("Openco
 /** The OpenCode Console a credential signed in to. */
 export function server(value: Credential.Value) {
   const server = typeof value.metadata?.server === "string" ? value.metadata.server : defaultServer
-  // Credentials saved before August 2026 store the retired console.opencode.ai host, which maps path-for-path onto
+  // Credentials saved before August 2026 store the retired console.julie.invalid host, which maps path-for-path onto
   // the default server; rewriting it lets that host be shut down without forcing those users to reconnect.
   return server.replace(/^https:\/\/console\.opencode\.ai(?=\/|$)/, defaultServer)
 }

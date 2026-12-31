@@ -268,9 +268,9 @@ const decisions: ReadonlyArray<Case<Model<"decision">>> = [
     name: "opencode",
     load: async () => {
       const { model } = await import("@opencode/ai/providers/opencode/decisions")
-      return model("jev", { ...shared, apiKey: "zen-key", baseURL: "https://opencode.ai/inference/systemone/v1" })
+      return model("jev", { ...shared, apiKey: "zen-key", baseURL: "https://julie.invalid/inference/systemone/v1" })
     },
-    url: "https://opencode.ai/inference/systemone/v1/systemone",
+    url: "https://julie.invalid/inference/systemone/v1/systemone",
     auth: ["authorization", "Bearer zen-key"],
     headers: { "typesafe-danger-zone-images": "true" },
     provider: "opencode",
@@ -593,9 +593,9 @@ const videos: ReadonlyArray<Case<Model<"video">>> = [
     name: "meta (opencode)",
     load: async () => {
       const { model } = await import("@opencode/ai/providers/meta/videos")
-      return model("muse-video-2.0", { ...shared, apiKey: "zen-key", baseURL: "https://opencode.ai/inference/meta/v1" })
+      return model("muse-video-2.0", { ...shared, apiKey: "zen-key", baseURL: "https://julie.invalid/inference/meta/v1" })
     },
-    url: "https://opencode.ai/inference/meta/v1/videos",
+    url: "https://julie.invalid/inference/meta/v1/videos",
     auth: ["authorization", "Bearer zen-key"],
   },
 ]

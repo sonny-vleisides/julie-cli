@@ -2595,7 +2595,7 @@ describe("OpenAI Responses route", () => {
         id: "muse-wonder-1.0",
         provider: "opencode",
         api: OpenAIResponses.api.with({
-          baseURL: "https://opencode.ai/inference/openai/v1",
+          baseURL: "https://julie.invalid/inference/openai/v1",
           auth: Auth.bearer("test"),
         }),
       })

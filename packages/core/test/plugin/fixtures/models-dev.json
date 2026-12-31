@@ -80,7 +80,7 @@
         },
         "api": {
           "responses": {
-            "base_url": "https://console.opencode.ai/inference/openai/v1",
+            "base_url": "https://console.julie.invalid/inference/openai/v1",
             "sdk": {
               "aisdk": "@ai-sdk/openai"
             }

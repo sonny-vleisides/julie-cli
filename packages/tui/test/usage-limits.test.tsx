@@ -35,7 +35,7 @@ test("shows what the workspace's limits leave and why a refused turn stopped", a
   const resetsAt = "2026-11-01T00:00:00.000Z"
   // One request that fills Sol's context costs $4, so the $6 left won't cover three.
   const limits = {
-    workspace: { id: "wrk_1", name: "Acme", usageURL: "https://opencode.ai/wrk_1/activity/overview" },
+    workspace: { id: "wrk_1", name: "Acme", usageURL: "https://julie.invalid/wrk_1/activity/overview" },
     budgets: [
       {
         id: "picked",
@@ -216,7 +216,7 @@ test("a Go-active refusal points at the model picker", async () => {
         return json({
           location,
           data: {
-            workspace: { id: "wrk_1", name: "Acme", usageURL: "https://opencode.ai/wrk_1/activity/overview" },
+            workspace: { id: "wrk_1", name: "Acme", usageURL: "https://julie.invalid/wrk_1/activity/overview" },
             budgets: [],
           },
         })
@@ -278,7 +278,7 @@ test("/usage lists the Go allowance above the Console limits once the workspace 
           return json({
             location,
             data: {
-              workspace: { id: "wrk_1", name: "Acme", usageURL: "https://opencode.ai/wrk_1/activity/overview" },
+              workspace: { id: "wrk_1", name: "Acme", usageURL: "https://julie.invalid/wrk_1/activity/overview" },
               ...(withGo ? { go } : {}),
               budgets: [],
             },

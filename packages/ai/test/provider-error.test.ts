@@ -514,7 +514,7 @@ describe("provider error classification", () => {
               {
                 "@type": "type.googleapis.com/google.rpc.ErrorInfo",
                 reason: "BudgetLimitError",
-                domain: "opencode.ai",
+                domain: "julie.invalid",
                 metadata: { coverage: "models", resetsAt: "2026-11-01T00:00:00.000Z" },
               },
             ],
@@ -1060,7 +1060,7 @@ describe("AIError reason", () => {
           message: "Free usage limit reached.",
           body,
           http: new HttpContext({
-            url: "https://opencode.ai/inference/openai/v1/chat/completions",
+            url: "https://julie.invalid/inference/openai/v1/chat/completions",
             status: 429,
             headers: { "x-should-retry": "true" },
           }),

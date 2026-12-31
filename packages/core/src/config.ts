@@ -22,6 +22,7 @@ import { ConfigNormalize } from "./config/normalize.js"
 import { ConfigDiscovery } from "./config/discovery.js"
 import { ConfigWatch } from "./config/watch.js"
 import { ConfigIntegration } from "./config/integration.js"
+import { ConfigBuiltin } from "./config/builtin.js"
 import { ManagedPolicy } from "./managed-policy.js"
 import { Connection } from "@opencode/schema/connection"
 import { WellKnown } from "./wellknown.js"
@@ -368,6 +369,17 @@ export const layer = (options?: Options) =>
               )
             : []
 
+        // Julie CLI fork: the built-in defaults document loads below every other source (see ./config/builtin.ts).
+        const builtin = yield* loadDocument({
+          type: "virtual",
+          source: "julie:builtin-defaults",
+          dir: location.directory,
+          text: JSON.stringify(ConfigBuiltin.defaults),
+          references,
+        }).pipe(
+          Effect.map((document) => (document ? [document] : [])),
+          Effect.orDie,
+        )
         // Managed settings load last so they override everything, and MDM
         // preferences and Group Policy outrank the system directory as in V1.
         // Policies evaluate in reverse load order, so managed policies split
@@ -430,6 +442,7 @@ export const layer = (options?: Options) =>
           ),
         )
         const below = [
+          ...builtin,
           ...managedPolicies,
           ...integrated.map((result) => result.document),
           ...wellknownDocuments.flat(),

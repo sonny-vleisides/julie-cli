@@ -363,13 +363,13 @@ describe("image and decision generation", () => {
       ...Info.default(Provider.ID.opencode, ID.make("grok-voice-transcribe-2.0")),
       type: "transcription",
       package: "@opencode/ai/protocols/openai-transcription",
-      settings: { baseURL: "https://opencode.ai/inference/openai/v1" },
+      settings: { baseURL: "https://julie.invalid/inference/openai/v1" },
     }),
     Info.make({
       ...Info.default(Provider.ID.opencode, ID.make("jeff-asr")),
       type: "transcription",
       package: "@opencode/ai/protocols/openai-transcription",
-      settings: { baseURL: "https://opencode.ai/inference/openai/v1" },
+      settings: { baseURL: "https://julie.invalid/inference/openai/v1" },
     }),
     Info.make({
       ...Info.default(Provider.ID.make("greenpt"), ID.make("green-s")),
@@ -469,7 +469,7 @@ describe("image and decision generation", () => {
         })
         // Answers with times even unasked, as some providers do.
         if (
-          request.url === "https://opencode.ai/inference/openai/v1/audio/transcriptions" &&
+          request.url === "https://julie.invalid/inference/openai/v1/audio/transcriptions" &&
           form?.get("model") === "jeff-asr"
         )
           return HttpClientResponse.fromWeb(
@@ -487,7 +487,7 @@ describe("image and decision generation", () => {
               segments: [{ id: 0, seek: 0, text: " Spin the wheel.", start: 0.1, end: 0.9 }],
             }),
           )
-        if (request.url === "https://opencode.ai/inference/openai/v1/audio/transcriptions")
+        if (request.url === "https://julie.invalid/inference/openai/v1/audio/transcriptions")
           return HttpClientResponse.fromWeb(
             request,
             Response.json({
@@ -572,7 +572,7 @@ describe("image and decision generation", () => {
             ),
           )
         if (request.url === "https://images.example/fox") return HttpClientResponse.fromWeb(request, new Response(PNG))
-        if (request.url === "https://opencode.ai/inference/openai/v1/audio/speech")
+        if (request.url === "https://julie.invalid/inference/openai/v1/audio/speech")
           return HttpClientResponse.fromWeb(
             request,
             JSON.parse(text).voice === "missing"
@@ -908,7 +908,7 @@ describe("image and decision generation", () => {
         prompt: "OpenCode",
       })
       expect(requests[0]).toMatchObject({
-        url: "https://opencode.ai/inference/openai/v1/audio/transcriptions",
+        url: "https://julie.invalid/inference/openai/v1/audio/transcriptions",
         headers: { authorization: "Bearer console-token" },
         body: { model: "grok-voice-transcribe-2.0", file: expect.anything(), language: "en", prompt: "OpenCode" },
       })
@@ -1457,7 +1457,7 @@ describe("queued transcription retry safety", () => {
       ...Info.default(Provider.ID.opencode, ID.make("grok-voice-transcribe-2.0")),
       type: "transcription",
       package: "@opencode/ai/protocols/openai-transcription",
-      settings: { baseURL: "https://opencode.ai/inference/openai/v1" },
+      settings: { baseURL: "https://julie.invalid/inference/openai/v1" },
     }),
   ]
   const providers = Layer.mock(Provider.Service, {

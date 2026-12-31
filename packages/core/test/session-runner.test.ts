@@ -8208,7 +8208,7 @@ describe("SessionRunnerLLM", () => {
       metadata: { workspace: "wrk_go_limit", limitName: "5 hour" },
     })
     const failure = yield* httpFailure({
-      baseURL: "https://opencode.ai/inference/go/openai/v1",
+      baseURL: "https://julie.invalid/inference/go/openai/v1",
       status: 429,
       headers: { "retry-after": "3600" },
       body,

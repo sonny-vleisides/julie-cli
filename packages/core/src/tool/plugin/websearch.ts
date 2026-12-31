@@ -177,7 +177,7 @@ export const Plugin = {
               Effect.mapError((error) => {
                 if (Schema.is(WebSearch.ProviderRequiredError)(error))
                   return new ToolFailure({
-                    message: "No web search provider is configured. Connect a provider or set a search API key (https://opencode.ai/docs/websearch).",
+                    message: "No web search provider is configured. Connect a provider or set a search API key (https://julie.invalid/docs/websearch).",
                     error,
                   })
                 if (Schema.is(WebSearch.DisabledError)(error))

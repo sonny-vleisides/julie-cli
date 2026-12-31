@@ -14,7 +14,7 @@ const fixtures = [
   Client[OpenCode client]
 
   subgraph CF[Cloudflare]
-    DNS[opencode.ai]
+    DNS[julie.invalid]
     Web[Console frontend Worker]
     Proxy[Console API proxy Worker]
     Infer[inference-next Worker]

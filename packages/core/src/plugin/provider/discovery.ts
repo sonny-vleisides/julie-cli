@@ -69,6 +69,8 @@ const OpenRouterPage = Schema.Struct({
 })
 const OpenRouterModel = Schema.Struct({
   id: Schema.NonEmptyString,
+  // Julie lists alias rows (and other hidden rows) with visibility "hide"; never offer them as models.
+  visibility: Schema.optional(Schema.NullOr(Schema.String)),
   context_length: Count,
   max_input_tokens: Count,
   max_output_tokens: Count,
@@ -388,7 +390,10 @@ export function fetchModels(
     return pages((cursor) =>
       get(url, OpenRouterPage, cursor ? { page_token: cursor } : {}).pipe(
         Effect.map((page) => ({
-          items: page.data.flatMap((raw) => Option.toArray(decodeOpenRouter(raw))).map(openrouter),
+          items: page.data
+            .flatMap((raw) => Option.toArray(decodeOpenRouter(raw)))
+            .filter((item) => item.visibility !== "hide")
+            .map(openrouter),
           next: page.next_page_token || undefined,
         })),
       ),

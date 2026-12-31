@@ -202,7 +202,7 @@ describe("OpenCode", () => {
           Effect.exit,
         )
         expect(calls.map((call) => [call.url, call.headers.get(header)])).toEqual([
-          [`https://opencode.ai/inference/${path}`, value],
+          [`https://julie.invalid/inference/${path}`, value],
         ])
       }
     }),
@@ -233,7 +233,7 @@ describe("OpenCode", () => {
 
       expect(calls.map((call) => [call.url, JSON.parse(call.body)])).toEqual([
         [
-          "https://opencode.ai/inference/openai/v1/audio/speech",
+          "https://julie.invalid/inference/openai/v1/audio/speech",
           { model: "gpt-4o-mini-tts", input: "Hola", voice: "coral", language: "es" },
         ],
       ])

@@ -15,7 +15,7 @@
       "transport": "http",
       "request": {
         "method": "POST",
-        "url": "https://opencode.ai/inference/google/v1beta/interactions",
+        "url": "https://julie.invalid/inference/google/v1beta/interactions",
         "headers": {
           "content-type": "application/json"
         },

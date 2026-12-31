@@ -310,7 +310,7 @@ export const ModeDefinition = Schema.Struct({
 })
 export type ModeDefinition = Schema.Schema.Type<typeof ModeDefinition>
 
-export const SchemaURL = "https://opencode.ai/theme.json"
+export const SchemaURL = "https://julie.invalid/theme.json"
 
 const FileMetadata = {
   $schema: Schema.optional(Schema.String),

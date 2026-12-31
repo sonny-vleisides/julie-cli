@@ -1662,7 +1662,7 @@ describe("ModelResolver", () => {
       model(Provider.aisdk("@openrouter/ai-sdk-provider"), {
         settings: {
           appName: "OpenCode",
-          appUrl: "https://opencode.ai",
+          appUrl: "https://julie.invalid",
           extraBody: { transforms: ["middle-out"], provider: { sort: "price" } },
         },
         headers: { "X-OpenRouter-Title": "Custom" },
@@ -1674,7 +1674,7 @@ describe("ModelResolver", () => {
           Effect.succeed({
             model: (modelID, settings) => {
               expect(settings.headers).toEqual({
-                "HTTP-Referer": "https://opencode.ai",
+                "HTTP-Referer": "https://julie.invalid",
                 "X-OpenRouter-Title": "Custom",
               })
               expect(settings.body).toEqual({
@@ -2166,14 +2166,14 @@ describe("ModelResolver", () => {
           model("@opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.opencode,
             modelID: "chat",
-            settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
+            settings: { baseURL: "https://julie.invalid/inference/openai/v1", apiKey: "secret" },
           }),
         )
         const goHosted = yield* ModelResolver.fromCatalogModel(
           model("@opencode/ai/providers/openai-compatible", {
             providerID: go,
             modelID: "go-chat",
-            settings: { baseURL: "https://dev.opencode.ai/inference/go/openai/v1", apiKey: "secret" },
+            settings: { baseURL: "https://dev.julie.invalid/inference/go/openai/v1", apiKey: "secret" },
           }),
         )
         expect(hosted.options?.http?.encoding).toBe("gzip")
@@ -2194,13 +2194,13 @@ describe("ModelResolver", () => {
         const insecureHost = yield* ModelResolver.fromCatalogModel(
           model("@opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.opencode,
-            settings: { baseURL: "http://opencode.ai/inference/openai/v1", apiKey: "secret" },
+            settings: { baseURL: "http://julie.invalid/inference/openai/v1", apiKey: "secret" },
           }),
         )
         const variantProxy = yield* ModelResolver.resolveModel(
           model("@opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.opencode,
-            settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
+            settings: { baseURL: "https://julie.invalid/inference/openai/v1", apiKey: "secret" },
             variants: [
               {
                 id: VariantID.make("local"),
@@ -2216,7 +2216,7 @@ describe("ModelResolver", () => {
           model("@opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.make("my-zen"),
             canonical: Provider.ID.opencode,
-            settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
+            settings: { baseURL: "https://julie.invalid/inference/openai/v1", apiKey: "secret" },
           }),
         )
         const canonicalProxy = yield* ModelResolver.fromCatalogModel(
@@ -2249,13 +2249,13 @@ describe("ModelResolver", () => {
         const disabled = yield* ModelResolver.fromCatalogModel(
           model("@opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.opencode,
-            settings: { baseURL: "https://opencode.ai/inference/openai/v1", encoding: "none", apiKey: "secret" },
+            settings: { baseURL: "https://julie.invalid/inference/openai/v1", encoding: "none", apiKey: "secret" },
           }),
         )
         const variantDisabled = yield* ModelResolver.resolveModel(
           model("@opencode/ai/providers/openai-compatible", {
             providerID: Provider.ID.opencode,
-            settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
+            settings: { baseURL: "https://julie.invalid/inference/openai/v1", apiKey: "secret" },
             variants: [
               {
                 id: VariantID.make("plain"),
@@ -2277,13 +2277,13 @@ describe("ModelResolver", () => {
             const envDisabled = yield* ModelResolver.fromCatalogModel(
               model("@opencode/ai/providers/openai-compatible", {
                 providerID: Provider.ID.opencode,
-                settings: { baseURL: "https://opencode.ai/inference/openai/v1", apiKey: "secret" },
+                settings: { baseURL: "https://julie.invalid/inference/openai/v1", apiKey: "secret" },
               }),
             )
             const explicitGzip = yield* ModelResolver.fromCatalogModel(
               model("@opencode/ai/providers/openai-compatible", {
                 providerID: Provider.ID.opencode,
-                settings: { baseURL: "https://opencode.ai/inference/openai/v1", encoding: "gzip", apiKey: "secret" },
+                settings: { baseURL: "https://julie.invalid/inference/openai/v1", encoding: "gzip", apiKey: "secret" },
               }),
             )
             expect(envDisabled.options?.http?.encoding).toBeUndefined()

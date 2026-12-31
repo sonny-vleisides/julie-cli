@@ -6,7 +6,7 @@ import { renderHelp } from "./fixture/help"
 import type { FormFields } from "@opencode/client"
 
 const consoleForm = [
-  { type: "string", key: "server", hidden: true, format: "uri", default: "https://opencode.ai/console" },
+  { type: "string", key: "server", hidden: true, format: "uri", default: "https://julie.invalid/console" },
 ] satisfies FormFields
 
 describe.concurrent("auth command", () => {

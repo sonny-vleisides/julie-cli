@@ -474,7 +474,7 @@ describe("WebSearchTool registration", () => {
         .pipe(Effect.flip)
       expect(toSessionError(error)).toEqual({
         type: "tool.execution",
-        message: "No web search provider is configured. Connect a provider or set a search API key (https://opencode.ai/docs/websearch).",
+        message: "No web search provider is configured. Connect a provider or set a search API key (https://julie.invalid/docs/websearch).",
       })
     }),
   )

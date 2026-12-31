@@ -194,7 +194,7 @@ function main() {
   const missing = missingCpuFeatures()
   if (missing)
     throw new Error(
-      `This CPU is not supported: OpenCode needs an x86-64 CPU with ${missing}. See https://opencode.ai/docs/troubleshooting#illegal-instruction-at-startup`,
+      `This CPU is not supported: OpenCode needs an x86-64 CPU with ${missing}. See https://julie.invalid/docs/troubleshooting#illegal-instruction-at-startup`,
     )
   const names = packageNames()
   for (const name of names) {

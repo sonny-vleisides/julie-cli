@@ -36,7 +36,7 @@ import { ErrorSummary } from "../util/error-summary.js"
 import { McpTarget } from "./target.js"
 
 /** Client ID Metadata Document: servers that support CIMD accept this URL as the client_id without registration. */
-export const CLIENT_METADATA_URL = "https://opencode.ai/oauth/opencode/client.json"
+export const CLIENT_METADATA_URL = "https://julie.invalid/oauth/client.json"
 
 // The authorization server refused the refresh token or the client: only a new login helps. `client` says it refused
 // the client itself, so the next login must not reuse it.
@@ -249,8 +249,8 @@ const provider = (options: Options): OAuthClientProvider => {
     clientMetadata: {
       redirect_uris: redirect.registered,
       client_name: "opencode",
-      client_uri: "https://opencode.ai",
-      logo_uri: "https://opencode.ai/web-app-manifest-512x512.png",
+      client_uri: "https://julie.invalid",
+      logo_uri: "https://julie.invalid/icon.png",
       grant_types: ["authorization_code", "refresh_token"],
       response_types: ["code"],
       token_endpoint_auth_method: client?.client_secret ? "client_secret_post" : "none",
