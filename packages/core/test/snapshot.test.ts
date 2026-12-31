@@ -88,9 +88,9 @@ describe.concurrent("Snapshot", () => {
           const home = path.join(tmp.path, "home")
           const data = path.join(tmp.path, "data")
           const plain = path.join(tmp.path, "plain")
-          // A project that holds the data folder, as a home folder holds ~/.local/share/opencode.
+          // A project that holds the data folder, as a home folder holds ~/.local/share/julie.
           const holder = path.join(tmp.path, "holder")
-          const held = path.join(holder, ".local", "share", "opencode")
+          const held = path.join(holder, ".local", "share", "julie")
           yield* Effect.promise(async () => {
             for (const directory of [home, plain, holder]) {
               await fs.mkdir(directory, { recursive: true })

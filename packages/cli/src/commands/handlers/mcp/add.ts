@@ -38,7 +38,12 @@ export default Runtime.handler(
 )
 
 export async function resolveConfigPath(directory: string) {
+  // Julie CLI fork: existing `julie.json(c)` first, then the upstream `opencode.json(c)` names, then `.opencode/`.
   const candidates = [
+    path.join(directory, "julie.json"),
+    path.join(directory, "julie.jsonc"),
+    path.join(directory, ".opencode", "julie.json"),
+    path.join(directory, ".opencode", "julie.jsonc"),
     path.join(directory, "opencode.json"),
     path.join(directory, "opencode.jsonc"),
     path.join(directory, ".opencode", "opencode.json"),

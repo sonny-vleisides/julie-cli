@@ -50,7 +50,7 @@ export const remoteStoragePath = Effect.fnUntraced(function* (
     return path.win32.join(root.length > 2 ? root : "C:\\", `opencode-shell-${projectID}`, `${id}.out`)
   }
   return home && home !== "/"
-    ? path.posix.join(home, ".cache", "opencode", "shell", `${id}.out`)
+    ? path.posix.join(home, ".cache", "julie", "shell", `${id}.out`)
     : `/tmp/opencode-shell-${projectID}/${id}.out`
 })
 

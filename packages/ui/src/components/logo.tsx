@@ -1,5 +1,9 @@
 import { type ComponentProps } from "solid-js"
 
+// Julie CLI mark geometry: a block `J` (top bar, right stem, bottom hook, left tick).
+const mark = { top: "M4 0H16V4H4Z", stem: "M12 0H16V16H12Z", bottom: "M0 12H16V16H0Z", tick: "M0 8H4V16H0Z" }
+const markPath = `${mark.top}${mark.stem}${mark.bottom}${mark.tick}`
+
 export const Mark = (props: { class?: string }) => {
   return (
     <svg
@@ -9,8 +13,8 @@ export const Mark = (props: { class?: string }) => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path data-slot="logo-logo-mark-shadow" d="M12 16H4V8H12V16Z" fill="var(--icon-weak-base)" />
-      <path data-slot="logo-logo-mark-o" d="M12 4H4V16H12V4ZM16 20H0V0H16V20Z" fill="var(--icon-strong-base)" />
+      <path data-slot="logo-logo-mark-shadow" d="M4 16H0V12H4V8H8V16H4Z" fill="var(--icon-weak-base)" />
+      <path data-slot="logo-logo-mark-j" d={markPath} fill="var(--icon-strong-base)" />
     </svg>
   )
 }
@@ -25,37 +29,33 @@ export const Splash = (props: Pick<ComponentProps<"svg">, "ref" | "class">) => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path d="M60 80H20V40H60V80Z" fill="var(--icon-base)" />
-      <path d="M60 20H20V80H60V20ZM80 100H0V0H80V100Z" fill="var(--icon-strong-base)" />
+      <path d="M20 80H0V60H20V40H40V80H20Z" fill="var(--icon-base)" />
+      <path
+        d="M20 0H80V20H20ZM60 0H80V80H60ZM0 60H80V80H0ZM0 40H20V80H0Z"
+        fill="var(--icon-strong-base)"
+      />
     </svg>
   )
 }
 
+// Julie CLI wordmark: five 4×3 block glyphs on a 232×30 grid, wordmark split into two tones.
 export const Logo = (props: { class?: string }) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 234 42"
+      viewBox="0 0 232 30"
       fill="none"
       classList={{ [props.class ?? ""]: !!props.class }}
     >
       <g>
-        <path d="M18 30H6V18H18V30Z" fill="var(--icon-weak-base)" />
-        <path d="M18 12H6V30H18V12ZM24 36H0V6H24V36Z" fill="var(--icon-base)" />
-        <path d="M48 30H36V18H48V30Z" fill="var(--icon-weak-base)" />
-        <path d="M36 30H48V12H36V30ZM54 36H36V42H30V6H54V36Z" fill="var(--icon-base)" />
-        <path d="M84 24V30H66V24H84Z" fill="var(--icon-weak-base)" />
-        <path d="M84 24H66V30H84V36H60V6H84V24ZM66 18H78V12H66V18Z" fill="var(--icon-base)" />
-        <path d="M108 36H96V18H108V36Z" fill="var(--icon-weak-base)" />
-        <path d="M108 12H96V36H90V6H108V12ZM114 36H108V12H114V36Z" fill="var(--icon-base)" />
-        <path d="M144 30H126V18H144V30Z" fill="var(--icon-weak-base)" />
-        <path d="M144 12H126V30H144V36H120V6H144V12Z" fill="var(--icon-strong-base)" />
-        <path d="M168 30H156V18H168V30Z" fill="var(--icon-weak-base)" />
-        <path d="M168 12H156V30H168V12ZM174 36H150V6H174V36Z" fill="var(--icon-strong-base)" />
-        <path d="M198 30H186V18H198V30Z" fill="var(--icon-weak-base)" />
-        <path d="M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z" fill="var(--icon-strong-base)" />
-        <path d="M234 24V30H216V24H234Z" fill="var(--icon-weak-base)" />
-        <path d="M216 12V18H228V12H216ZM234 24H216V30H234V36H210V6H234V24Z" fill="var(--icon-strong-base)" />
+        <path
+          fill="var(--icon-base)"
+          d="M0 0h30v5h-30ZM30 0h10v10h-10ZM30 10h10v10h-10ZM0 20h10v10h-10ZM10 20h30v5h-30ZM48 0h10v10h-10ZM78 0h10v10h-10ZM48 10h10v10h-10ZM78 10h10v10h-10ZM48 20h40v5h-40Z"
+        />
+        <path
+          fill="var(--icon-strong-base)"
+          d="M96 0h10v10h-10ZM96 10h10v10h-10ZM96 20h40v5h-40ZM144 0h40v5h-40ZM154 10h20v10h-20ZM144 20h40v5h-40ZM192 0h10v10h-10ZM202 0h20v5h-20ZM222 0h10v10h-10ZM192 10h10v10h-10ZM202 10h30v5h-30ZM192 20h40v5h-40Z"
+        />
       </g>
     </svg>
   )

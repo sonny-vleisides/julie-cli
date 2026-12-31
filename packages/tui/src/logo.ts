@@ -1,9 +1,11 @@
+// Julie CLI wordmark, 4×3 block glyphs: `julie` split into muted `ju` and bold `lie`.
 export const logo = {
-  left: ["                   ", "█▀▀█ █▀▀█ █▀▀█ █▀▀▄", "█__█ █__█ █^^^ █__█", "▀▀▀▀ █▀▀▀ ▀▀▀▀ ▀~~▀"],
-  right: ["             ▄     ", "█▀▀▀ █▀▀█ █▀▀█ █▀▀█", "█___ █__█ █__█ █^^^", "▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀"],
+  left: ["        ", "▀▀▀█ █  █", "   █ █  █", "█▀▀▀ ▀▀▀▀"],
+  right: ["              ", "█    ▀▀▀▀ █▀▀█", "█     ██  █▀▀▀", "▀▀▀▀ ▀▀▀▀ ▀▀▀▀"],
 }
 
+// Narrow terminal mark: a single block `J`.
 export const go = {
-  left: ["    ", "█▀▀▀", "█_^█", "▀▀▀▀"],
-  right: ["    ", "█▀▀█", "█__█", "▀▀▀▀"],
+  left: ["    ", "▀▀▀█", "   █", "█▀▀▀"],
+  right: ["    ", "▀▀▀█", "   █", "█▀▀▀"],
 }

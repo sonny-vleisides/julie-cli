@@ -9,7 +9,8 @@ import { roots } from "#global-roots"
 import { Flock } from "./flock.js"
 import { makeGlobalNode } from "./effect/app-node.js"
 
-const app = "opencode"
+// Julie CLI fork: the app dirs (~/.config/julie, ~/.local/share/julie, ~/.cache/julie, ~/.local/state/julie).
+const app = "julie"
 const { data, cache, config, state, tmp } = roots(app)
 
 const paths = {
@@ -76,7 +77,7 @@ const acquire = (input: Partial<Interface>) =>
 
 const layer = Layer.effect(
   Service,
-  Effect.suspend(() => acquire({ config: process.env.OPENCODE_CONFIG_DIR ?? Path.config })),
+  Effect.suspend(() => acquire({ config: process.env.JULIE_CONFIG_DIR ?? process.env.OPENCODE_CONFIG_DIR ?? Path.config })),
 )
 
 export const node = makeGlobalNode({ service: Service, layer: layer, deps: [] })

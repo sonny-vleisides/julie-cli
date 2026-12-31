@@ -61,6 +61,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/cli-v')
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    permissions:
+      contents: write
     steps:
       - name: Check out repository
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -104,3 +106,17 @@ jobs:
             dist/archives/julie-*.zip
             dist/archives/SHA256SUMS
           if-no-files-found: error
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/cli-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          title="Julie CLI ${TAG}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$title"
+          else
+            gh release create "$TAG" --title "$title" --notes "Julie CLI ${TAG}"
+          fi
+          gh release upload "$TAG" dist/archives/julie-*.tar.gz dist/archives/julie-*.zip dist/archives/SHA256SUMS --clobber

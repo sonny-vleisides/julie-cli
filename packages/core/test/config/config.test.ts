@@ -1998,7 +1998,7 @@ describe("Config", () => {
               {
                 type: "entries",
                 path: tmp.path,
-                names: [".agents", ".claude", ".opencode", "opencode.json", "opencode.jsonc"],
+                names: [".agents", ".claude", ".opencode", "julie.json", "julie.jsonc", "opencode.json", "opencode.jsonc"],
               },
             ])
           }).pipe(Effect.provide(testLayer(tmp.path, undefined, undefined, undefined, Watcher.testLayer)))
@@ -2399,7 +2399,7 @@ describe("Config", () => {
             expect(yield* watcher.subscriptions()).toContainEqual({
               path: tmp.path,
               type: "entries",
-              names: [".agents", ".claude", ".opencode", "opencode.json", "opencode.jsonc"],
+              names: [".agents", ".claude", ".opencode", "julie.json", "julie.jsonc", "opencode.json", "opencode.jsonc"],
             })
           }).pipe(Effect.provide(testLayer(tmp.path)))
         }),
@@ -2591,12 +2591,12 @@ describe("Config", () => {
               expect(config.update).toBeDefined()
               yield* config.update!({ shell: null, experimental: { mcp_apps: false } })
               const afterFirst = JSON.parse(
-                yield* Effect.promise(() => fs.readFile(path.join(global, "opencode.jsonc"), "utf8")),
+                yield* Effect.promise(() => fs.readFile(path.join(global, "julie.jsonc"), "utf8")),
               )
               expect(afterFirst).toEqual({ experimental: { mcp_apps: false } })
               yield* config.update!({ experimental: { mcp_apps: null } })
               const afterSecond = JSON.parse(
-                yield* Effect.promise(() => fs.readFile(path.join(global, "opencode.jsonc"), "utf8")),
+                yield* Effect.promise(() => fs.readFile(path.join(global, "julie.jsonc"), "utf8")),
               )
               expect(afterSecond).toEqual({ experimental: {} })
             }).pipe(Effect.provide(testLayer(project, global))),

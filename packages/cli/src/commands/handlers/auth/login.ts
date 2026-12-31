@@ -29,6 +29,16 @@ const integrationPriority = new Map([
   ["google", 7],
 ])
 
+export const julieLogin = { target: "julie", method: "identity:julie" } as const
+
+/** `julie login` signs in to the Julie integration unless the user names another one. */
+export function loginDefaults(input: { readonly target?: string; readonly method?: string }) {
+  return {
+    target: input.target ?? julieLogin.target,
+    method: input.method ?? julieLogin.method,
+  }
+}
+
 export default Runtime.handler(
   Commands.commands.auth.commands.login,
   Effect.fn("cli.auth.login")((input) =>
@@ -40,7 +50,7 @@ export default Runtime.handler(
   ),
 )
 
-const login = Effect.fn("cli.auth.login.run")(function* (input: {
+export const login = Effect.fn("cli.auth.login.run")(function* (input: {
   target?: string
   method?: string
   answer?: ReadonlyArray<string>

@@ -83,7 +83,7 @@ const Handlers = Runtime.handlers(Commands, {
     import: () => import("./commands/handlers/auth/import"),
     switch: () => import("./commands/handlers/auth/switch"),
   },
-  login: () => import("./commands/handlers/auth/login"),
+  login: () => import("./commands/handlers/login"),
   debug: {
     agents: () => import("./commands/handlers/debug/agents"),
     config: () => import("./commands/handlers/debug/config"),
@@ -177,7 +177,11 @@ Effect.gen(function* () {
     LayerNode.compile(LayerNode.group([Global.node, AppProcess.node, Npm.node, EffectFlock.node]), {
       replacements: [
         Global.node.replace(
-          Global.layerWith(process.env.OPENCODE_CONFIG_DIR ? { config: process.env.OPENCODE_CONFIG_DIR } : {}),
+          Global.layerWith(
+            (process.env.JULIE_CONFIG_DIR ?? process.env.OPENCODE_CONFIG_DIR)
+              ? { config: (process.env.JULIE_CONFIG_DIR ?? process.env.OPENCODE_CONFIG_DIR)! }
+              : {},
+          ),
         ),
       ],
     }),

@@ -10,7 +10,9 @@ import { AbsolutePath } from "../schema.js"
 import type { Options } from "../config.js"
 import { ConfigHost } from "#config-host"
 
-export const names = ["opencode.json", "opencode.jsonc"]
+// Julie CLI fork: `julie.json(c)` is the canonical config file name; the upstream `opencode.json(c)`
+// names stay readable at lower priority so an existing project config keeps working.
+export const names = ["opencode.json", "opencode.jsonc", "julie.json", "julie.jsonc"]
 
 /** Eligible sources in priority order, including paths that may appear later. */
 export interface Sources {
