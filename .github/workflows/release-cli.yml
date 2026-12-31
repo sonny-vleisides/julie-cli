@@ -40,6 +40,13 @@ jobs:
         with:
           bun-version: 1.4.4
           cache: "false"
+      - name: Install ripgrep 16.0.0 for tests
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/rg.tar.gz" https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz
+          echo "54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0  $RUNNER_TEMP/rg.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/ripgrep"
+          tar -xzf "$RUNNER_TEMP/rg.tar.gz" -C "$RUNNER_TEMP/ripgrep"
+          echo "$RUNNER_TEMP/ripgrep/ripgrep-16.0.0-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
       - name: Typecheck core, cli, schema
         run: bun turbo typecheck:tsc --filter=@opencode/core --filter=@opencode/cli --filter=@opencode/schema --concurrency=3
       - name: Test core
@@ -76,7 +83,7 @@ jobs:
           fi
       - name: Build CLI for all 12 targets
         working-directory: packages/cli
-        run: bun run build && rm -rf dist/.bun
+        run: bun run script/build.ts --skip-web-ui && rm -rf dist/.bun
         env:
           BUN_COMPILE_RELEASE: bun-v1.4.4
           GH_TOKEN: ${{ github.token }} # read-only; raises the GitHub API rate limit for Bun runtime downloads
