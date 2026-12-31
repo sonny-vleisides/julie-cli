@@ -1,18 +1,17 @@
 import { describe, expect, test } from "bun:test"
-import { Effect } from "effect"
+import { Option } from "effect"
 import { ConfigBuiltin } from "../../src/config/builtin"
 import { parseInline, latest } from "../../src/config"
 import { Identity } from "../../src/identity"
-import { Config } from "@opencode/schema/config"
 
 describe("Julie CLI baked defaults", () => {
   test("the built-in document decodes as a valid config", () => {
-    const document = Effect.runSync(Effect.fromOption(parseInline(JSON.stringify(ConfigBuiltin.defaults))))
+    const document = Option.getOrThrow(parseInline(JSON.stringify(ConfigBuiltin.defaults)))
     expect(document.info.model).toEqual({ providerID: "julie", model: "julie" })
   })
 
   test("sets the Julie provider, identity, MCP server, update, share and model defaults", () => {
-    const { info } = Effect.runSync(Effect.fromOption(parseInline(JSON.stringify(ConfigBuiltin.defaults))))
+    const { info } = Option.getOrThrow(parseInline(JSON.stringify(ConfigBuiltin.defaults)))
     expect(info.model).toEqual({ providerID: "julie", model: "julie" })
     expect(info.update).toBe("disable")
     expect(info.share).toBe("disabled")
@@ -45,7 +44,7 @@ describe("Julie CLI baked defaults", () => {
   })
 
   test("asks before shell, edit and external_directory, in that order", () => {
-    const { info } = Effect.runSync(Effect.fromOption(parseInline(JSON.stringify(ConfigBuiltin.defaults))))
+    const { info } = Option.getOrThrow(parseInline(JSON.stringify(ConfigBuiltin.defaults)))
     expect(info.permissions).toEqual([
       { action: "shell", resource: "*", effect: "ask" },
       { action: "edit", resource: "*", effect: "ask" },
@@ -54,11 +53,10 @@ describe("Julie CLI baked defaults", () => {
   })
 
   test("a later user document overrides the box values and keeps the rest", () => {
-    const builtin = Effect.runSync(Effect.fromOption(parseInline(JSON.stringify(ConfigBuiltin.defaults))))
-    const user = Effect.runSync(
-      Effect.fromOption(
-        parseInline(
-          JSON.stringify({
+    const builtin = Option.getOrThrow(parseInline(JSON.stringify(ConfigBuiltin.defaults)))
+    const user = Option.getOrThrow(
+      parseInline(
+        JSON.stringify({
             identities: {
               julie: {
                 type: "oidc",
@@ -80,8 +78,7 @@ describe("Julie CLI baked defaults", () => {
                 },
               },
             },
-          }),
-        ),
+        }),
       ),
     )
     const entries = [builtin, user]
